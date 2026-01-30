@@ -1,0 +1,85 @@
+# Configuration for AI Call Agent Resilience System
+
+# Retry configuration
+retry:
+  default_max_attempts: 3
+  default_initial_delay: 5.0  # seconds (as required for ElevenLabs 503)
+  default_backoff_factor: 2.0
+  default_max_delay: 60.0
+
+# Circuit breaker configuration
+circuit_breaker:
+  default_failure_threshold: 5
+  default_reset_timeout: 60.0  # seconds
+  half_open_max_requests: 1
+
+# Alert configuration
+alerts:
+  enabled: true
+  channels:
+    email:
+      enabled: false
+      smtp_server: "smtp.gmail.com"
+      port: 587
+      sender: "alerts@yourdomain.com"
+      recipients: ["admin@yourdomain.com"]
+    
+    telegram:
+      enabled: false
+      bot_token: "YOUR_BOT_TOKEN"
+      chat_id: "YOUR_CHAT_ID"
+    
+    webhook:
+      enabled: false
+      url: "https://webhook.yourdomain.com/alerts"
+  
+  # Alert triggers
+  triggers:
+    circuit_breaker_open:
+      enabled: true
+      severity: "HIGH"
+    
+    permanent_failure:
+      enabled: true
+      severity: "CRITICAL"
+    
+    extended_downtime:
+      enabled: true
+      threshold_minutes: 5
+      severity: "HIGH"
+
+# Logging configuration
+logging:
+  file:
+    enabled: true
+    filename: "error_logs.json"
+    max_size_mb: 10
+  
+  google_sheets:
+    enabled: false
+    credentials_file: "credentials/google-service-account.json"
+    spreadsheet_name: "AI_Call_Agent_Logs"
+
+# Health check configuration
+health_check:
+  enabled: true
+  check_interval_seconds: 30  # Check every 30 seconds
+  services:
+    elevenlabs: true
+    llm: true
+    crm: true
+
+# Service-specific configuration
+services:
+  elevenlabs:
+    failure_rate: 0.3
+    timeout_rate: 0.1
+    quota_exceeded_rate: 0.05
+  
+  llm:
+    failure_rate: 0.2
+    timeout_rate: 0.05
+  
+  crm:
+    failure_rate: 0.1
+    timeout_rate: 0.02

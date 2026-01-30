@@ -1,0 +1,69 @@
+[
+  {
+    "timestamp": "2024-01-30T09:15:45.123456",
+    "level": "INFO",
+    "service": "AICallAgent",
+    "error_category": "EVENT",
+    "error_message": "AI Call Agent starting with resilience system",
+    "retry_count": 0,
+    "circuit_breaker_state": "N/A",
+    "context": {
+      "event_type": "SYSTEM_START"
+    }
+  },
+  {
+    "timestamp": "2024-01-30T09:16:10.234567",
+    "level": "INFO",
+    "service": "ElevenLabs",
+    "error_category": "EVENT",
+    "error_message": "Call to John Doe completed successfully",
+    "retry_count": 0,
+    "circuit_breaker_state": "N/A",
+    "context": {
+      "event_type": "CALL_SUCCESS",
+      "call_id": 1
+    }
+  }, 
+  {
+    "timestamp": "2024-01-30T09:16:35.345678",
+    "level": "ERROR",
+    "service": "ElevenLabs",
+    "error_category": "TRANSIENT",
+    "error_message": "ElevenLabs service unavailable (503)",
+    "retry_count": 3,
+    "circuit_breaker_state": "OPEN",
+    "context": {
+      "call_id": 2,
+      "contact": "Jane Smith",
+      "phone": "+0987654321",
+      "event": "CIRCUIT_BREAKER_OPENED"
+    }
+  },
+  {
+    "timestamp": "2024-01-30T09:17:00.456789",
+    "level": "INFO",
+    "service": "ElevenLabs",
+    "error_category": "EVENT",
+    "error_message": "Call to Bob Johnson completed successfully",
+    "retry_count": 0,
+    "circuit_breaker_state": "N/A",
+    "context": {
+      "event_type": "CALL_SUCCESS",
+      "call_id": 3
+    }
+  },
+  {
+    "timestamp": "2024-01-30T09:17:25.567890",
+    "level": "ERROR",
+    "service": "ElevenLabs",
+    "error_category": "TRANSIENT",
+    "error_message": "ElevenLabs service unavailable (503)",
+    "retry_count": 3,
+    "circuit_breaker_state": "CLOSED",
+    "context": {
+      "call_id": 4,
+      "contact": "Alice Brown",
+      "phone": "+4445556666"
+    }
+  }
+]
