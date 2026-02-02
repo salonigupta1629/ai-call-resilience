@@ -154,10 +154,10 @@ This system implements comprehensive error handling patterns to ensure the AI Ca
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/salonigupta1629/ai-call-resilience.git
    cd ai-call-resilience
 
- 2. **Create virtual environment**
+2. **Create virtual environment**
  python3 -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 
@@ -228,7 +228,7 @@ python src/main.py
 python demo_all.py
 
 
- Error Flow Explanation
+## Error Flow Explanation
 Required Scenario: ElevenLabs returns 503 Service Unavailable
 Error Detection:
 
@@ -288,7 +288,7 @@ System back to full functionality
 
 
 
- Configuration Details
+## Configuration Details
 Retry Configuration
 retry:
   default_max_attempts: 3
@@ -299,7 +299,7 @@ retry:
 
 
 
-Circuit Breaker Configuration
+## Circuit Breaker Configuration
 circuit_breaker:
   default_failure_threshold: 5
   default_reset_timeout: 60.0  # seconds
@@ -307,7 +307,7 @@ circuit_breaker:
 
 
 
-Alert Triggers
+## Alert Triggers
 Circuit breaker opens: HIGH severity
 
 Permanent failures: CRITICAL severity
@@ -339,7 +339,7 @@ Stateless services: Each service restart is a fresh start
 Observability: Logs provide complete history for debugging
 
 
- Testing the System
+## Testing the System
 Run Comprehensive Tests
 python test_complete.py
 
@@ -387,7 +387,7 @@ print(f'After failures: {cb.get_state()}')
 
 
 
- Key Design Decisions
+ ## Key Design Decisions
 1. Separation of Concerns
 Core framework (retry, circuit breaker) isolated from business logic
 
@@ -415,10 +415,9 @@ Easy to adapt for different environments
 Controlled failure rates for testing scenarios
 
 No external dependencies required for testing
-
 Repeatable test scenarios including the required 503 case
 
- Challenges Faced & Solutions
+ ## Challenges Faced & Solutions
 Challenge 1: Implementing HALF_OPEN State Correctly
 Problem: The circuit breaker HALF_OPEN state needs to allow only limited requests to test service recovery.
 
@@ -439,7 +438,7 @@ Problem: Need to skip failed calls without stopping entire queue.
 
 Solution: Implemented try/except at individual call level with continue statement to move to next call on failure.
 
- Limitations
+ ## Limitations
 1. In-Memory State
 Circuit breaker state lost on application restart
 
@@ -497,7 +496,7 @@ Dynamic adjustment of parameters based on load
 
 A/B testing for different resilience strategies
 
- Proof of Execution
+## Proof of Execution
 Screenshots and videos are available in the /proof/ directory:
 
 proof/logs_screenshot.png - JSON logs from error_logs.json
@@ -536,7 +535,7 @@ What happens when script is run twice (idempotent processing)
 ## Author
 Saloni Gupta
 Email: salonigupta01230@gmail.com
-GitHub: https://github.com/yourusername
+GitHub: https://github.com/salonigupta1629/ai-call-resilience.git
 
 ## License
 This project is part of the AI Call Agent Resilience System assessment. All code and documentation are provided for evaluation purposes.
